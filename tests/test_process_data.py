@@ -32,7 +32,7 @@ def is_fallback(details):
 
 
 # ---- request construction ----------------------------------------------
-@pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna"])
+@pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna", "gpt-6.1-terra"])
 def test_extraction_request_uses_reasoning_effort_and_no_temperature(fake_llm, monkeypatch, model):
     monkeypatch.setattr(process_data, "EXTRACTION_MODEL", model)
     monkeypatch.setattr(process_data, "REASONING_EFFORT_EXTRACTION", "low")
@@ -45,7 +45,7 @@ def test_extraction_request_uses_reasoning_effort_and_no_temperature(fake_llm, m
     assert L1 in kw["input"] and kw["instructions"]
 
 
-@pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna"])
+@pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna", "gpt-6.1-terra"])
 def test_summary_request_uses_reasoning_effort_and_no_temperature(fake_llm, monkeypatch, model):
     monkeypatch.setattr(process_data, "MODEL_NAME", model)
     monkeypatch.setattr(process_data, "EXTRACTION_MODEL", "gpt-5-mini")
@@ -258,3 +258,19 @@ def test_process_disasters_unusable_summary_output_still_sends_fallback(fake_llm
     fake_llm([echo_llm, bad, bad, bad])
     groups, status = process_disasters([disaster("Flood A", L1, source_type="reliefweb")])
     assert status == "ok" and groups[0]["items"][0]["link"] == L1
+
+
+# ---- defaults ------------------------------------------------------------
+def test_model_defaults_are_not_a_shut_down_model(monkeypatch):
+    """gpt-5-mini was shut down 2026-12-11; with no setting, the bot must not
+    fall back to it."""
+    import importlib
+    monkeypatch.delenv("MODEL_NAME", raising=False)
+    monkeypatch.delenv("EXTRACTION_MODEL", raising=False)
+    reloaded = importlib.reload(process_data)
+    try:
+        assert reloaded.MODEL_NAME == "gpt-6.1-terra"
+        assert reloaded.EXTRACTION_MODEL == "gpt-6.1-terra"
+    finally:
+        monkeypatch.undo()
+        importlib.reload(process_data)

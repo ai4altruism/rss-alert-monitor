@@ -61,10 +61,10 @@ pip install -r requirements.txt
 Create a `.env` file in the project root with the following variables:
 
 ```env
-# OpenAI GPT-5 Configuration
+# OpenAI Configuration
 OPENAI_API_KEY=your-openai-api-key
-MODEL_NAME=gpt-5-mini
-EXTRACTION_MODEL=gpt-5-mini
+MODEL_NAME=gpt-6.1-terra
+EXTRACTION_MODEL=gpt-6.1-terra
 BATCH_SIZE=10
 
 # GPT-5 Reasoning Settings
