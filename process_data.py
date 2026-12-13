@@ -19,8 +19,8 @@ from bs4 import BeautifulSoup
 load_dotenv()
 
 # Load the model name from environment variables
-MODEL_NAME = os.getenv("MODEL_NAME", "gpt-5-mini")
-EXTRACTION_MODEL = os.getenv("EXTRACTION_MODEL", "gpt-5-mini")  # Use gpt-5-mini for extraction
+MODEL_NAME = os.getenv("MODEL_NAME", "gpt-6.1-terra")
+EXTRACTION_MODEL = os.getenv("EXTRACTION_MODEL", "gpt-6.1-terra")  # gpt-5-mini was shut down 2026-12-11
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "10"))  # Number of entries to process in a single API call
 
 # GPT-5 specific settings
